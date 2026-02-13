@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>경기 MATCH | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.crossorigin" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Soccer Field Lines Overlay -->
+    <svg class="field-overlay" viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMid slice">
+        <!-- Outer boundary -->
+        <rect x="50" y="50" width="900" height="1300" fill="none" stroke="white" stroke-width="3"/>
+        
+        <!-- Center line -->
+        <line x1="50" y1="700" x2="950" y2="700" stroke="white" stroke-width="3"/>
+        
+        <!-- Center circle -->
+        <circle cx="500" cy="700" r="120" fill="none" stroke="white" stroke-width="3"/>
+        <circle cx="500" cy="700" r="3" fill="white"/>
+        
+        <!-- Top penalty area -->
+        <rect x="250" y="50" width="500" height="220" fill="none" stroke="white" stroke-width="3"/>
+        
+        <!-- Top goal area -->
+        <rect x="370" y="50" width="260" height="90" fill="none" stroke="white" stroke-width="3"/>
+        
+        <!-- Top penalty arc -->
+        <path d="M 350 270 A 120 120 0 0 1 650 270" fill="none" stroke="white" stroke-width="3"/>
+        
+        <!-- Top goal -->
+        <rect x="420" y="30" width="160" height="20" fill="none" stroke="white" stroke-width="3"/>
+        
+        <!-- Bottom penalty area -->
+        <rect x="250" y="1130" width="500" height="220" fill="none" stroke="white" stroke-width="3"/>
+        
+        <!-- Bottom goal area -->
+        <rect x="370" y="1260" width="260" height="90" fill="none" stroke="white" stroke-width="3"/>
+        
+        <!-- Bottom penalty arc -->
+        <path d="M 350 1130 A 120 120 0 0 0 650 1130" fill="none" stroke="white" stroke-width="3"/>
+        
+        <!-- Bottom goal -->
+        <rect x="420" y="1350" width="160" height="20" fill="none" stroke="white" stroke-width="3"/>
+        
+        <!-- Corner arcs -->
+        <path d="M 50 70 A 20 20 0 0 1 70 50" fill="none" stroke="white" stroke-width="3"/>
+        <path d="M 930 50 A 20 20 0 0 1 950 70" fill="none" stroke="white" stroke-width="3"/>
+        <path d="M 950 1330 A 20 20 0 0 1 930 1350" fill="none" stroke="white" stroke-width="3"/>
+        <path d="M 70 1350 A 20 20 0 0 1 50 1330" fill="none" stroke="white" stroke-width="3"/>
+    </svg>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <span class="logo-text"></span>
+                <span class="logo-subtext"></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">HOME</a></li>
+                <li><a href="#work" class="nav-link">WORK</a></li>
+                <li><a href="#about" class="nav-link">ABOUT</a></li>
+                <li><a href="#contact" class="nav-link">CONTACT</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="toggle-icon">🌙</span>
+            </button>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="field-lines"></div>
+        <div class="hero-content">
+            <div class="scoreboard">
+                <div class="scoreboard-text">Today's Kyoung Ki</div>
+                <div class="scoreboard-date" id="currentDate"></div>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">홍 경 기</span>
+                <span class="title-line"></span>
+                <span class="title-line"></span>
+            </h1>
+            <p class="hero-subtitle">WEB DESIGNER</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">PROJECTS</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">RESPONSIVE</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">AVAILABLE</div>
+                </div>
+            </div>
+            <a href="#work" class="cta-button">
+                <span>VIEW MATCHES</span>
+                <span class="button-arrow">→</span>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="work">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-main">KEY MATCHES</span>
+                <span class="title-sub">주요 경기</span>
+            </h2>
+        </div>
+
+        <div class="work-filters">
+            <button class="filter-btn active" data-filter="main">APP</button>
+            <button class="filter-btn" data-filter="website">WEBSITE</button>
+            <button class="filter-btn" data-filter="detail">DETAIL PAGE</button>
+            <button class="filter-btn" data-filter="other">OTHERS</button>
+            <button class="filter-btn" data-filter="all">ALL</button>
+        </div>
+
+        <div class="work-grid">
+            <!-- Main Project -->
+            <a href="#" class="work-item-link" data-category="main">
+                <div class="work-item" data-category="main">
+                    <div class="work-image">
+                        <img src="./images/iPhone 13 & 14 - 2-portrait 1.png" alt="One Day" class="work-img">
+                        <div class="work-placeholder">One Day</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">APP</div>
+                        <h3 class="work-title">경험 기반 소셜 매칭 앱</h3>
+                        <p class="work-description">경험 기반 소셜 매칭 모바일 앱을 기획하고,UX·UI 설계부터 개발 전달을 고려한 구조 설계까지 전 과정을 수행</p>
+                        <div class="work-tags">
+                            <span class="tag">2026</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">firebase</span>
+                            <span class="tag">Claude</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Website Projects -->
+            <a href="#" class="work-item-link" data-category="website">
+                <div class="work-item" data-category="website">
+                    <div class="work-image">
+                        <img src="./images/보그화면.jpg" alt="VOGUE reviewed" class="work-img">
+                        <div class="work-placeholder">VOGUE reviewed</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">WEB</div>
+                        <h3 class="work-title">보그웹 리디자인</h3>
+                        <p class="work-description">보그 코리아의 브랜드 아이덴티티를 재해석하여, 매거진의 심미성과 웹의 사용성을 결합한 반응형 웹사이트를 리디자인.</p>
+                        <div class="work-tags">
+                            <span class="tag">2026</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JS</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="work-item-link" data-category="website">
+                <div class="work-item" data-category="website">
+                    <div class="work-image">
+                        <img src="./images/realtour.jpg" alt="Real Tour" class="work-img">
+                        <div class="work-placeholder">Real Tour</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">WEB</div>
+                        <h3 class="work-title">여행사웹 제작</h3>
+                        <p class="work-description">뉴욕 크리스마스 여행의 감성을 극대화한 시각적 브랜딩을 바탕으로, 사용자 예약 전환을 유도하는 프로모션 랜딩 페이지를 제작</p>
+                        <div class="work-tags">
+                            <span class="tag">2025</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="work-item-link" data-category="website">
+                <div class="work-item" data-category="website">
+                    <div class="work-image">
+                        <img src="./images/dreameden.jpg" alt="드림이든 소아치과" class="work-img">
+                        <div class="work-placeholder">드림이든 소아치과</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">WEB</div>
+                        <h3 class="work-title">병원웹 제작</h3>
+                        <p class="work-description">아이와 부모 모두에게 심리적 안정감을 주는 시각적 언어를 사용하여, 병원 정보와 진료 예약의 편의성을 높인 웹사이트를 디자인</p>
+                        <div class="work-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">Animation</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="work-item-link" data-category="website">
+                <div class="work-item" data-category="website">
+                    <div class="work-image">
+                        <img src="./images/ddocdoc.jpg" alt="똑닥" class="work-img">
+                        <div class="work-placeholder">똑닥</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">WEB</div>
+                        <h3 class="work-title">똑닥웹 리디자인</h3>
+                        <p class="work-description">사용자에게는 서비스의 핵심 가치를 명확히 전달하고, 의료 기관에는 파트너십의 이점을 직관적으로 제시하여 병원 도입 문의를 유도하는 구조로 리디자인</p>
+                        <div class="work-tags">
+                            <span class="tag">2025</span>
+                            <span class="tag">HTML</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="work-item-link" data-category="website">
+                <div class="work-item" data-category="website">
+                    <div class="work-image">
+                        <img src="./images/bin.jpg" alt="빈 아뜰리에" class="work-img">
+                        <div class="work-placeholder">빈 아뜰리에</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">WEB</div>
+                        <h3 class="work-title">카페웹 제작</h3>
+                        <p class="work-description">산지의 신선함이 컵에 담기기까지의 여정과 브랜드의 헤리티지를 기록하며, 재료에 대한 진정성이 느껴지는 스토리텔링 중심의 웹사이트를 디자인</p>
+                        <div class="work-tags">
+                            <span class="tag">Vue.js</span>
+                            <span class="tag">Firebase</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Detail Pages -->
+            <a href="#" class="work-item-link" data-category="detail">
+                <div class="work-item" data-category="detail">
+                    <div class="work-image">
+                        <img src="./images/realtour-detail.jpg" alt="리얼투어" class="work-img">
+                        <div class="work-placeholder">리얼투어</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">DETAIL PAGE</div>
+                        <h3 class="work-title">뉴욕 야경투어 상품</h3>
+                        <p class="work-description">투어의 동선과 핵심 정보를 한눈에 파악할 수 있도록 짜임새 있게 배치하고, 뉴욕 야경의 감성을 살린 완성도 높은 UI로 예약 전환을 유도</p>
+                        <div class="work-tags">
+                            <span class="tag">2024</span>
+                            <span class="tag">Responsive</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="work-item-link" data-category="detail">
+                <div class="work-item" data-category="detail">
+                    <div class="work-image">
+                        <img src="./images/cookie.jpg" alt="broken cookie" class="work-img">
+                        <div class="work-placeholder">broken cookie</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">DETAIL PAGE</div>
+                        <h3 class="work-title">브로큰쿠키</h3>
+                        <p class="work-description">수제 디저트의 질감이 돋보이는 고화질 이미지와 정돈된 안내 섹션으로 고객의 신뢰도와 구매 욕구를 높이는 직관적인 상세페이지를 디자인</p>
+                        <div class="work-tags">
+                            <span class="tag">2024</span>
+                            <span class="tag">Figma</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="work-item-link" data-category="detail">
+                <div class="work-item" data-category="detail">
+                    <div class="work-image">
+                        <img src="./images/nuve.jpg" alt="누베딜리" class="work-img">
+                        <div class="work-placeholder">누베딜리</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">DETAIL PAGE</div>
+                        <h3 class="work-title">누베딜리 주얼리</h3>
+                        <p class="work-description">V자 라인의 독특한 쉐입과 레이어드 활용성을 시각적으로 강조하고, 핵심 셀링 포인트를 깔끔한 타이포그래피로 정리해 구매 전환을 유도하는 디자인을 구현</p>
+                        <div class="work-tags">
+                            <span class="tag">2024</span>
+                            <span class="tag">Interactive</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Other Projects -->
+            <a href="#" class="work-item-link" data-category="other">
+                <div class="work-item" data-category="other">
+                    <div class="work-image">
+                        <img src="./images/brochure.jpg" alt="brochure" class="work-img">
+                        <div class="work-placeholder">brochure</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">OTHER</div>
+                        <h3 class="work-title">연세대 3단 리플릿</h3>
+                        <p class="work-description">연세대학교의 아이덴티티를 투영한 3단 리플릿 디자인</p>
+                        <div class="work-tags">
+                            <span class="tag">2025</span>
+                            <span class="tag">Design</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="work-item-link" data-category="other">
+                <div class="work-item" data-category="other">
+                    <div class="work-image">
+                        <img src="./images/cafe.jpg" alt="cafe" class="work-img">
+                        <div class="work-placeholder">cafe</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">OTHER</div>
+                        <h3 class="work-title">카페 홍홍</h3>
+                        <p class="work-description">브랜드의 핵심 아이덴티티를 담은 로고 디자인과 실제 카페 운영에 필요한 스티커 굿즈 및 목업 구현 작업</p>
+                        <div class="work-tags">
+                            <span class="tag">Graphics</span>
+                            <span class="tag">2023</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" class="work-item-link" data-category="other">
+                <div class="work-item" data-category="other">
+                    <div class="work-image">
+                        <img src="./images/banner.jpg" alt="banner" class="work-img">
+                        <div class="work-placeholder">banner</div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">OTHER</div>
+                        <h3 class="work-title">그레이트밀</h3>
+                        <p class="work-description">신선한 제품 이미지와 '50% 할인'이라는 혜택을 시각적으로 대비시켜 고객의 클릭을 유도하는 프로모션 배너</p>
+                        <div class="work-tags">
+                            <span class="tag">2024</span>
+                            <span class="tag">Illustrator</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-main">ABOUT ME</span>
+                <span class="title-sub">선수 프로필</span>
+            </h2>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <div class="image-placeholder"><img src="./images/IMG_7812 2.png" alt=""></div>
+                <!-- 실제 이미지 사용시: <img src="assets/images/profile.jpg" alt="Profile"> -->
+            </div>
+            <div class="about-info">
+                <div class="about-text">
+                    <p class="about-intro">
+                        안녕하세요, 웹 디자이너 <strong>홍경기</strong>입니다.<br>
+                        웹디자인이라는 <strong>경기</strong>에서 열심히 뛰겠습니다.
+                    </p>
+                    <p>
+                       <br>
+카페 운영과 호스텔 근무 경험을 통해 사용자가 웹사이트를 어떻게 보고, 정보를 찾는지가 얼마나 중요한지
+직접 배웠습니다. 이 경험을 바탕으로, 사용자가 쉽게 이해할 수 있도록 정보를 정리하는 데 강점이 있습니다.
+디자인 작업에서는 AI 툴을 사용해 기획을 시각적으로 보여주고, 더 효율적으로 작업을 진행합니다. 또한,
+브랜드 아이덴티티와 디자인이 잘 어울리도록 신경 쓰며, 단순히 유행을 따르기보다는 왜 이렇게 디자인했는지에 대한
+이유를 잘 설명할 수 있습니다. 이 과정에서 사용자와 브랜드가 자연스럽게 소통할 수 있는 결과물을 만들고자 합니다.
+                    </p>
+
+                    <p>
+                    
+                    </p>
+                </div>
+                <div class="about-skills">
+                    <h3>SKILLS</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-name">눈치력</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">프로효율러</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="70"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">위기대응력</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">계획형 성향</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="50"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">역지사지적 설계</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="68"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Video Section -->
+    <section id="highlights" class="highlights">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-main">PREVIOUS HIGHLIGHTS</span>
+                <span class="title-sub">이전 경기 하이라이트</span>
+            </h2>
+        </div>
+        <div class="video-container">
+            <div class="video-wrapper">
+                <div class="video-placeholder">
+                    <div class="play-icon">▶</div>
+                    <p>여기에 하이라이트 영상을 추가하세요</p>
+                    <p class="video-note">
+                        <strong>동영상 추가 방법:</strong><br>
+                        1. YouTube 영상: &lt;iframe&gt; 태그 사용<br>
+                        2. 직접 업로드: &lt;video&gt; 태그 사용 (assets/videos/ 폴더에 저장)
+                    </p>
+                </div>
+                <!-- 예시: YouTube 영상 삽입 -->
+                <!-- <iframe src="https://www.youtube.com/embed/VIDEO_ID" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/1JOyCINZrm0?si=0fSZacd66HjCnhXS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <!-- 예시: 직접 업로드한 영상 -->
+                <!-- <video controls>
+                    <source src="assets/videos/highlight.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-main">CONTACT</span>
+                <span class="title-sub">함께 경기하기</span>
+            </h2>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <a href="mailto:woa2wo@gmail.com">woa2wo@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <a href="tel:+821040193576">+82 10-4019-3576</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-details">
+                        <h4>LinkedIn</h4>
+                        <a href="https://linkedin.com/in/yourprofile" target="_blank">linkedin.com/in/yourprofile</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🐙</div>
+                    <div class="contact-details">
+                        <h4>GitHub</h4>
+                        <a href="https://github.com/woa2wo" target="_blank">github.com/woa2wo</a>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" rows="6" placeholder="Message" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">
+                    <span>SEND MESSAGE</span>
+                    <span class="button-arrow">→</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <span class="logo-text">경기</span>
+                    <span class="logo-subtext">MATCH</span>
+                </div>
+                <p>© 2026 KYUNG GI. All rights reserved.</p>
+            </div>
+            <div class="footer-right">
+                <p>EVERYDAY IS A NEW DAY</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
